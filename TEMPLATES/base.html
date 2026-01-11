@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Application Tontine</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+   <style>
+    :root {
+        --primary-color: #6c63ff;
+        --secondary-color: #36d1dc;
+        --background-dark: #1a1a2e;
+        --background-light: #16213e;
+        --text-light: #f0f0f0;
+        --accent-color: #ff9a3c;
+    }
+
+    /* ===== NAVBAR ÉLÉGANTE ===== */
+    .navbar {
+        background: linear-gradient(135deg, var(--background-dark) 0%, var(--background-light) 100%) !important;
+        box-shadow: 0 4px 20px rgba(108, 99, 255, 0.15);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar-brand {
+        color: var(--primary-color) !important;
+        font-weight: 700;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .navbar-dark .navbar-nav .nav-link {
+        color: var(--text-light) !important;
+        font-weight: 500;
+        margin: 0 8px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .navbar-dark .navbar-nav .nav-link:hover {
+        color: var(--accent-color) !important;
+        background: rgba(255, 255, 255, 0.05);
+        transform: translateY(-2px);
+    }
+
+    /* ===== DROPDOWN MENU STYLÉ ===== */
+    .navbar-nav .dropdown-menu {
+        background: var(--background-light);
+        border: 1px solid rgba(108, 99, 255, 0.2);
+        border-radius: 12px;
+        padding: 8px 0;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(10px);
+        animation: fadeSlide 0.3s ease-out;
+    }
+
+    @keyframes fadeSlide {
+        from {
+            opacity: 0;
+            transform: translateY(-10px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .navbar-nav .dropdown-item {
+        color: var(--text-light);
+        padding: 12px 24px;
+        font-weight: 500;
+        transition: all 0.25s ease;
+        position: relative;
+    }
+
+    .navbar-nav .dropdown-item:hover {
+        background: linear-gradient(90deg, rgba(108, 99, 255, 0.1) 0%, rgba(54, 209, 220, 0.05) 100%);
+        color: var(--accent-color);
+        padding-left: 30px;
+    }
+
+    .navbar-nav .dropdown-item:hover::before {
+        content: "→";
+        position: absolute;
+        left: 15px;
+        color: var(--accent-color);
+        animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+        from { transform: translateX(-5px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+
+    .dropdown-divider {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin: 8px 20px;
+    }
+
+    /* ===== BOUTON MENU MOBILE ===== */
+    .navbar-toggler {
+        border: 2px solid var(--primary-color);
+        padding: 6px 10px;
+        transition: all 0.3s ease;
+    }
+
+    .navbar-toggler:hover {
+        border-color: var(--accent-color);
+        transform: rotate(90deg);
+    }
+
+    .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%236c63ff' stroke-width='2.5' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+        transition: all 0.3s ease;
+    }
+
+    .navbar-toggler:hover .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%23ff9a3c' stroke-width='2.5' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    /* ===== EFFET SUR LES LIENS ACTIFS ===== */
+    .navbar-nav .nav-link.active {
+        color: var(--secondary-color) !important;
+        background: rgba(54, 209, 220, 0.1);
+        position: relative;
+    }
+
+    .navbar-nav .nav-link.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 30px;
+        height: 3px;
+        background: var(--secondary-color);
+        border-radius: 2px;
+    }
+</style>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand ml-4" href="#">Application Tontine</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="membreDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Membres</a>
+                    <div class="dropdown-menu" aria-labelledby="membreDropdown">
+                        <a class="dropdown-item" href="{% url 'membres' %}">Voir Membres</a>
+                        
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="tontineDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Type de Tontine</a>
+                    <div class="dropdown-menu" aria-labelledby="tontineDropdown">
+                        <a class="dropdown-item" href="{% url 'tontine' %}">Voir Tontines</a>
+                        
+                    </div>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="notificationDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Notifications</a>
+                    <div class="dropdown-menu" aria-labelledby="notificationDropdown">
+                        {% if user.is_authenticated and user.is_superuser %}
+                            <a class="dropdown-item" href="{% url 'voir_notifications' %}">Voir Notifications</a>
+                        {% endif %}
+                    </div>
+                </li>
+            
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="modificationDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Modifications Personnelles</a>
+                    <div class="dropdown-menu" aria-labelledby="modificationDropdown">
+    
+                        <a class="dropdown-item" href="{% url 'modifier_informations' %}">Modifier Mes Informations</a>
+                        {% if user.is_superuser %}
+                            <a class="dropdown-item" href="{% url 'epargnes' %}">Modifier une epargne</a>
+                            <a class="dropdown-item" href="{% url 'epargnes' %}">Ajouter une epargne </a>
+                            <a class="dropdown-item" href="{% url 'cotisations' %}">Modifier une cotisation </a>
+                            
+                        {% endif %}
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="tableauDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Tableau de Bord</a>
+                    <div class="dropdown-menu" aria-labelledby="tableauDropdown">
+                        <a class="dropdown-item" href="{% url 'tableau_de_bord' %}">Voir Mes Informations</a>
+                        {% if user.is_authenticated and user.is_superuser %}
+                            <a class="dropdown-item" href="{% url 'tableau_de_bord_global' %}">Voir Informations Tontine</a>
+                        {% endif %}
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="pretDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Gestion des Prêts</a>
+                    <div class="dropdown-menu" aria-labelledby="pretDropdown">
+                        <a class="dropdown-item" href="{% url 'prets' %}">Voir Prêts</a>
+                        {% if user.is_authenticated %}
+                            {% if user.is_superuser %}
+                                <a class="dropdown-item" href="{% url 'ajouter_pret' %}">Ajouter Prêt</a>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="donDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Gestion des Dons</a>
+                    <div class="dropdown-menu" aria-labelledby="donDropdown">
+                        <a class="dropdown-item" href="{% url 'dons' %}">Voir Dons</a>
+                        {% if user.is_authenticated and user.is_superuser %}
+                            <a class="dropdown-item" href="{% url 'ajouter_don' %}">Ajouter Don</a>
+                        {% endif %}
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="remboursementDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Gestion des Remboursements</a>
+                    <div class="dropdown-menu" aria-labelledby="remboursementDropdown">
+                        <a class="dropdown-item" href="{% url 'remboursements' %}">Voir les remboursements</a>
+                        {% if user.is_authenticated and user.is_superuser %}
+                            <a class="dropdown-item" href="{% url 'ajouter_remboursement' %}">Ajouter Remboursement</a>
+                        {% endif %}
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer-modern">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <span class="footer-logo">G1</span>
+            <h3 class="footer-title">GROUPE 1</h3>
+            <p class="footer-subtitle">Excellence & Innovation</p>
+        </div>
+        
+        <div class="footer-social">
+            <a href="#" class="social-icon" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-icon" title="Twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="social-icon" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-icon" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+        </div>
+        
+        <div class="footer-info">
+            <p>© 2024 GROUPE 1. Tous droits réservés.</p>
+            <p class="footer-links">
+                <a href="#">Mentions légales</a> • 
+                <a href="#">Politique de confidentialité</a> • 
+                <a href="#">Contact</a>
+            </p>
+        </div>
+    </div>
+</footer>
+    <!-- Scripts pour Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+</body>
+</html>

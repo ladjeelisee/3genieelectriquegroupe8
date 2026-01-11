@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tableau de Bord Global</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            color: #2d3436;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        thead {
+            background: #0984e3;
+            color: white;
+        }
+
+        th {
+            padding: 12px;
+            text-align: left;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #dfe6e9;
+            font-size: 15px;
+        }
+
+        tr:hover {
+            background: #f1f2f6;
+            transition: 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tableau de Bord Global</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Tontines</th>
+                <th>Total Épargnes</th>
+                <th>Total Prêts</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for membre in membres %}
+            <tr>
+                <td>{{ membre.nom }} {{ membre.prenom }}</td>
+                <td>
+                    {% for tontine in membre.tontines.all %}
+                        {{ tontine.nomTontines }}{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        Aucune
+                    {% endfor %}
+                </td>
+                <td>{{ membre.total_epargnes }}</td>
+                <td>{{ membre.total_prets }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
+{% endblock %}

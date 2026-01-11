@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row mt-1 mb-6 shadow">
+        <div class="col-lg-12 shadow p-4">
+            <h1>Tontines de type {{ type_tontine.nom }}</h1>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nom de la Tontine</th>
+                        <th>Type de la Tontine</th>
+                        <th>Montant Total</th>
+                        <th>Date de Création</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tontines in tontine %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ tontines.nomtontines }}</td>
+                            <td>{{ tontines.type_tontine }}</td>
+                            <td>{{ tontines.montanttontine|default:"0.00" }}</td>
+                            
+                            <td>{{ tontines.datecreation|date:"d/m/Y" }}</td>
+                            
+                            </td>
+        
+                        
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">Aucune tontine trouvée.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
