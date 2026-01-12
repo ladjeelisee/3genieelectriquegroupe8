@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Application de Gestion de Tontine
 
 Application web Django pour la gestion complète des tontines : membres, cotisations, prêts, remboursements, sanctions et notifications.
@@ -117,3 +118,5 @@ Pour toute question, contactez l'administrateur : `nzuchuon@gmail.com`
 ---
 
 **Développé avec Django - Système de gestion de tontine**
+=======
+
